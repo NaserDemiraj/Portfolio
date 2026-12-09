@@ -144,6 +144,16 @@ PROJECTS (built solo, end to end, unless a project says otherwise):
 - The owner runs it from a black-and-gold CMS (rooms, products, photos, pages) with an invoice page.
 - Stack: React + Vite, Node.js API, Neon Postgres. Live demo: https://bella-casa-five.vercel.app/
 - When asked about it, say it was built with a friend; never say Naser built it alone.
+
+20) GIRO — pizzeria concept website with online ordering (2026, solo)
+- A pizza menu you turn like a wooden wheel: nine pizzas you drag, swipe or step through, each with its real ingredients dropping around it.
+- Add sauces and extra toppings, or build your own pizza: every topping lands on a live picture of the pizza as it is picked, and the price and the size update with it. Orders and table bookings go to WhatsApp; QR codes per table put the table number in the order.
+- English and Albanian, works offline as an installable app (PWA). Concept demo, not a real restaurant. Stack: Vite, GSAP. Live demo: https://giro-tan.vercel.app/
+
+21) Bini Metal — website of a steel-construction company in Kosovo (NOT solo: built together with a friend)
+- The company's finished work shown as photo sliders with a full-screen viewer, a project page for each, a map of Kosovo marking where the structures stand, and a quote form that takes the site, the size and photos, plus WhatsApp and Viber.
+- The company manages its projects in a CMS. The site is in Albanian. Stack: Next.js, Tailwind, Neon Postgres, Vercel Blob. Live: https://www.binimetal.com/
+- When asked about it, say it was built with a friend; never say Naser built it alone.
 `;
 
 export const SYSTEM_PROMPT = `${RULES}\n\nKNOWLEDGE:\n${KNOWLEDGE}`;
