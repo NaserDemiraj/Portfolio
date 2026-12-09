@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProjectLinkButton } from '../components/ProjectLinkButton';
 import ScrollStack, { ScrollStackItem } from '../components/reactbits/ScrollStack/ScrollStack';
 import { SectionHeader } from '../components/SectionHeader';
@@ -6,41 +6,65 @@ import { websites, type Website } from '../data/projects';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { MOTION_OK, STACKED } from '../motion/gsap';
 
-// A clip plays only while its card is on screen, so the four videos never run at once.
-// With reduced motion the poster frame stays.
+// A clip plays only while its card is on screen, so the videos never run all at once.
+// The still image of its first frame always sits under the clip, and the clip only fades in once a frame of it
+// has really been drawn. Before, the card handed the picture over to the video the moment it started playing, and
+// on a phone the first time (when the clip still had to download) that showed an empty picture for a moment.
+// With reduced motion the still image stays.
 function SiteClip({ site }: { site: Website }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video || !matchMedia(MOTION_OK).matches) return;
+    // start fetching while the card is still a screen or two away, so its first frame is ready when it arrives
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.preload = 'auto';
+        video.load();
+        near.disconnect();
+      },
+      { rootMargin: '150% 0px' },
+    );
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          video.preload = 'auto';
-          video.play().catch(() => {});
-        } else video.pause();
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
       },
       { threshold: 0.45 },
     );
+    // show the clip when a frame of it has been presented (older browsers: when its time first moves)
+    const show = () => setOn(true);
+    const frames = video as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+    if (typeof frames.requestVideoFrameCallback === 'function') frames.requestVideoFrameCallback(show);
+    else video.addEventListener('timeupdate', show, { once: true });
+    near.observe(video);
     io.observe(video);
-    return () => io.disconnect();
+    return () => {
+      near.disconnect();
+      io.disconnect();
+      video.removeEventListener('timeupdate', show);
+    };
   }, []);
 
   return (
-    <video
-      ref={ref}
-      className="site__clip"
-      src={site.clip}
-      poster={site.poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      width={960}
-      height={600}
-      aria-label={site.alt}
-    />
+    <div className="site__box">
+      <img className="site__poster" src={site.poster} alt="" width={960} height={600} decoding="async" />
+      <video
+        ref={ref}
+        className={`site__clip${on ? ' is-on' : ''}`}
+        src={site.clip}
+        muted
+        loop
+        playsInline
+        preload="none"
+        width={960}
+        height={600}
+        aria-label={site.alt}
+      />
+    </div>
   );
 }
 

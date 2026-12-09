@@ -1577,13 +1577,32 @@ p {
   width: 100%;
 }
 
+/* The still image sits under the clip for good; the clip fades in over it once a frame has been drawn, so the
+   picture is never empty (see SiteClip in sections/Websites.tsx). */
+.site__box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0b100d;
+}
+
+.site__poster,
 .site__clip {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
-  background: #0b100d;
+}
+
+.site__clip {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+
+.site__clip.is-on {
+  opacity: 1;
 }
 
 /* ---------- sideways rows (Selected work on wide screens) ---------- */
