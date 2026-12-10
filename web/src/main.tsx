@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -13,6 +14,20 @@ import '@fontsource/space-grotesk/700.css';
 import './styles/global.css';
 
 import App from './App';
+
+// Anonymous visit counts (Vercel Web Analytics): no cookies, no personal data, one page view per visit with the
+// country, device and where the visitor came from. It stays off in development and for people whose browser says
+// "Do Not Track". Open the site once with ?notrack on your own devices to leave your own visits out (?track undoes it).
+if (import.meta.env.PROD) {
+  try {
+    const flag = new URLSearchParams(window.location.search);
+    if (flag.has('notrack')) localStorage.setItem('va-disable', 'true');
+    if (flag.has('track')) localStorage.removeItem('va-disable');
+  } catch {
+    /* private mode: the flag cannot be saved, nothing else depends on it */
+  }
+  inject({ beforeSend: (event) => (navigator.doNotTrack === '1' ? null : event) });
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

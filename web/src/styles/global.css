@@ -2112,3 +2112,10 @@ p {
   font-size: 11.5px;
   color: var(--text-3);
 }
+
+.footer__privacy {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-4);
+}
