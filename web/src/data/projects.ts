@@ -192,6 +192,16 @@ export type Website = {
   alt: string;
 };
 
+/** The part of a title before the dash, without accents, for links ("VARËSE — Clothing Store" -> "varese"). */
+export const siteSlug = (title: string) =>
+  title
+    .split(' — ')[0]
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 export const websites: Website[] = [
   {
     title: 'VARËSE — Clothing Store',
