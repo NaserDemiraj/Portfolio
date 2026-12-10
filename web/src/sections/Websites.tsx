@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ProjectLinkButton } from '../components/ProjectLinkButton';
 import ScrollStack, { ScrollStackItem } from '../components/reactbits/ScrollStack/ScrollStack';
 import { SectionHeader } from '../components/SectionHeader';
-import { websites, type Website } from '../data/projects';
+import { siteSlug, websites, type Website } from '../data/projects';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { MOTION_OK, STACKED } from '../motion/gsap';
 
@@ -70,8 +70,17 @@ function SiteClip({ site }: { site: Website }) {
 
 // Same card as Selected work: the story on the left, the live demo's clip on the right.
 function SiteCard({ site, index }: { site: Website; index: number }) {
+  // On a phone the picture comes first (it is what sells the site) and the bullet points fold away, as in Selected work.
+  const narrow = useMediaQuery('(max-width: 860px)');
+  const highlights = (
+    <ul className="work__highlights">
+      {site.highlights.map((h) => (
+        <li key={h}>{h}</li>
+      ))}
+    </ul>
+  );
   return (
-    <article className="work__card site">
+    <article className="work__card site" id={`site-${siteSlug(site.title)}`}>
       <div className="work__text">
         <div className="work__tag">
           <span className="work__index">
@@ -82,11 +91,14 @@ function SiteCard({ site, index }: { site: Website; index: number }) {
         <h3 className="work__title">{site.title}</h3>
         <ProjectLinkButton link={{ href: site.url, label: 'Open live demo', kind: 'demo' }} />
         <p className="work__summary">{site.summary}</p>
-        <ul className="work__highlights">
-          {site.highlights.map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ul>
+        {narrow ? (
+          <details className="work__details">
+            <summary>details</summary>
+            {highlights}
+          </details>
+        ) : (
+          highlights
+        )}
         <ul className="tags">
           {site.stack.map((s) => (
             <li key={s} className="tag tag--accent">
