@@ -65,12 +65,13 @@ function markSlow() {
 
 /**
  * Some phones pass the software-rendering check and still cannot keep the shaders smooth. Once the page has settled,
- * count real frames for two seconds; under 20 a second means the backgrounds go (the still image stays) and the
- * verdict is kept for a week, so the next visit does not even start them.
+ * count real frames for two seconds, and again a moment later; under 20 a second both times means the backgrounds go
+ * (the still image stays) and the verdict is kept for a week, so the next visit does not even start them.
  */
 export function watchFrameRate() {
   if (watching || tooSlow) return;
   watching = true;
+  let slowSamples = 0;
   window.setTimeout(function sample() {
     if (document.hidden) return void window.setTimeout(sample, 1500); // not while the tab is in the background
     let frames = 0;
@@ -79,7 +80,10 @@ export function watchFrameRate() {
       frames += 1;
       if (now - start < 2000) return void requestAnimationFrame(tick);
       if (document.hidden) return void window.setTimeout(sample, 1500);
-      if ((frames * 1000) / (now - start) < 20) markSlow();
+      if ((frames * 1000) / (now - start) >= 20) return; // smooth: leave the effects on
+      // one slow stretch can be a video starting or pictures decoding; it takes two in a row to switch them off
+      if (++slowSamples >= 2) markSlow();
+      else window.setTimeout(sample, 1500);
     };
     requestAnimationFrame(tick);
   }, 3500);
