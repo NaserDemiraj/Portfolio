@@ -1,5 +1,5 @@
 import { lazy, type ReactNode } from 'react';
-import { webglEffectsAllowed } from '../motion/webgl';
+import { useEffectsAllowed } from '../motion/webgl';
 import { Decor } from './Decor';
 
 const DarkVeil = lazy(() => import('./reactbits/DarkVeil/DarkVeil'));
@@ -7,10 +7,11 @@ const Noise = lazy(() => import('./reactbits/Noise/Noise'));
 
 /** A faint moving veil of mint light behind a run of sections. */
 export function VeilRegion({ children }: { children: ReactNode }) {
+  const fx = useEffectsAllowed();
   return (
     <div className="veil-region">
       <div className="veil-region__bg" aria-hidden="true">
-        <Decor enabled={webglEffectsAllowed()}>
+        <Decor enabled={fx}>
           <DarkVeil
             color="#2f8f64"
             speed={0.25}
