@@ -26,7 +26,15 @@ if (import.meta.env.PROD) {
   } catch {
     /* private mode: the flag cannot be saved, nothing else depends on it */
   }
-  inject({ beforeSend: (event) => (navigator.doNotTrack === '1' ? null : event) });
+  // The visit is dropped here, in our own code: Vercel's script ignores the saved flag on its own.
+  const optedOut = () => {
+    try {
+      return navigator.doNotTrack === '1' || localStorage.getItem('va-disable') === 'true';
+    } catch {
+      return navigator.doNotTrack === '1';
+    }
+  };
+  inject({ beforeSend: (event) => (optedOut() ? null : event) });
 }
 
 createRoot(document.getElementById('root')!).render(
