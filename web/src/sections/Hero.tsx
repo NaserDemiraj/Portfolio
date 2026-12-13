@@ -1,4 +1,4 @@
-import { lazy, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { ChatWindow } from '../components/ChatWindow';
 import { Decor } from '../components/Decor';
 import Magnet from '../components/reactbits/Magnet/Magnet';
@@ -6,7 +6,7 @@ import { GitHubIcon } from '../components/Icons';
 import { profile } from '../data/profile';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP } from '../motion/gsap';
-import { webglEffectsAllowed } from '../motion/webgl';
+import { useEffectsAllowed } from '../motion/webgl';
 
 // WebGL shader background: loaded after first paint so it never blocks the headline.
 const FaultyTerminal = lazy(() => import('../components/reactbits/FaultyTerminal/FaultyTerminal'));
@@ -17,6 +17,11 @@ export function Hero() {
   // A still of the backdrop shows from the first paint; the live shader replaces it once
   // it has compiled in the background (seconds on some laptop GPUs).
   const [live, setLive] = useState(false);
+  const fx = useEffectsAllowed();
+  // if the backdrop is switched off for being too slow, the still comes back
+  useEffect(() => {
+    if (!fx) setLive(false);
+  }, [fx]);
 
   useGSAP(
     () => {
@@ -58,7 +63,7 @@ export function Hero() {
     <section id="home" ref={root} className="hero">
       <div className={`hero__bg${live ? ' hero__bg--live' : ''}`} aria-hidden="true">
         <img className="hero__still" src="/hero-terminal.webp" alt="" width={1424} height={830} decoding="async" />
-        <Decor enabled={webglEffectsAllowed()}>
+        <Decor enabled={fx}>
           <FaultyTerminal
             tint="#74e0a3"
             glyphs="characters"

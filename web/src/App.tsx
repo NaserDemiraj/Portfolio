@@ -7,6 +7,7 @@ import { Education } from './sections/Education';
 import { Footer } from './sections/Footer';
 import { Hero } from './sections/Hero';
 import { Nav } from './sections/Nav';
+import { SiteStrip } from './sections/SiteStrip';
 import { StackStrip } from './sections/StackStrip';
 import { Services } from './sections/Services';
 import { Websites } from './sections/Websites';
@@ -23,6 +24,7 @@ function Page() {
       <Nav />
       <main id="main">
         <Hero />
+        <SiteStrip />
         <StackStrip />
         <VeilRegion>
           <About />

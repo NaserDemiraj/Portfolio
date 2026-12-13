@@ -34,7 +34,7 @@ function CopyEmail() {
 
   return (
     <button type="button" className="copy-btn" onClick={copy} aria-live="polite">
-      {copied ? 'copied ✓' : 'copy'}
+      {copied ? 'copied ✓' : 'copy email'}
     </button>
   );
 }

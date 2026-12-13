@@ -256,6 +256,7 @@ p {
 }
 
 .btn--ghost {
+  background: transparent; /* a <button> would otherwise keep the browser's grey */
   border-color: var(--line-accent);
   color: var(--text);
 }
@@ -1044,6 +1045,10 @@ p {
   border-color: var(--line-hover);
 }
 
+.work__card.site {
+  scroll-margin-top: 84px; /* a link from the strip lands with the card clear of the top bar */
+}
+
 .work__text {
   padding: clamp(28px, 4vw, 46px);
   display: flex;
@@ -1375,6 +1380,22 @@ p {
   gap: 8px;
 }
 
+/* Phones: the email and its copy button do not fit side by side, so they stack as twins, not a stray small button. */
+@media (max-width: 520px) {
+  .contact__email {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact__email .btn {
+    justify-content: center;
+  }
+  .copy-btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
 .copy-btn {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1451,6 +1472,12 @@ p {
 /* ---------- responsive ---------- */
 
 @media (max-width: 860px) {
+  /* a website card shows its picture first, then the words */
+  .work__card.site .work__media {
+    order: -1;
+    border-top: 0;
+    border-bottom: 1px solid var(--line-2);
+  }
   .hero__grid {
     grid-template-columns: 1fr;
     gap: 34px;
@@ -1577,13 +1604,32 @@ p {
   width: 100%;
 }
 
+/* The still image sits under the clip for good; the clip fades in over it once a frame has been drawn, so the
+   picture is never empty (see SiteClip in sections/Websites.tsx). */
+.site__box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0b100d;
+}
+
+.site__poster,
 .site__clip {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
-  background: #0b100d;
+}
+
+.site__clip {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+
+.site__clip.is-on {
+  opacity: 1;
 }
 
 /* ---------- sideways rows (Selected work on wide screens) ---------- */
@@ -1862,6 +1908,12 @@ p {
   list-style: none;
 }
 
+@media (pointer: coarse) {
+  .work__details summary {
+    min-height: 44px; /* a thumb-sized tap target */
+  }
+}
+
 .work__details summary::-webkit-details-marker {
   display: none;
 }
@@ -1966,3 +2018,104 @@ p {
   }
 }
 
+
+/* ---------- recent websites: a row of the work right under the intro ---------- */
+
+.sitestrip {
+  padding: clamp(8px, 2vw, 28px) 0 clamp(26px, 4vw, 48px);
+}
+
+.sitestrip__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.sitestrip__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.sitestrip__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.sitestrip__row {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 4px max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))) 10px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter)));
+  scrollbar-width: none;
+}
+
+.sitestrip__row::-webkit-scrollbar {
+  display: none;
+}
+
+.sitestrip__item {
+  flex: 0 0 min(74vw, 300px);
+  scroll-snap-align: start;
+}
+
+.sitestrip__tile {
+  text-decoration: none;
+  display: grid;
+  gap: 4px;
+  padding: 8px 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.sitestrip__tile:hover,
+.sitestrip__tile:focus-visible {
+  border-color: var(--line-hover);
+  transform: translateY(-2px);
+}
+
+.sitestrip__tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0b100d;
+}
+
+.sitestrip__name {
+  margin-top: 6px;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.sitestrip__tag {
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.footer__privacy {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-4);
+}

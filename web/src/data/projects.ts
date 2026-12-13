@@ -192,6 +192,16 @@ export type Website = {
   alt: string;
 };
 
+/** The part of a title before the dash, without accents, for links ("VARËSE — Clothing Store" -> "varese"). */
+export const siteSlug = (title: string) =>
+  title
+    .split(' — ')[0]
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 export const websites: Website[] = [
   {
     title: 'VARËSE — Clothing Store',
@@ -222,6 +232,36 @@ export const websites: Website[] = [
     clip: '/sites/vele.mp4',
     poster: '/sites/vele.webp',
     alt: 'Velë real-estate website: a tall tower on a pier at sunset with one floor lit and a Choose your floor panel',
+  },
+  {
+    title: 'GIRO — Pizzeria',
+    tag: 'pizzeria concept · online ordering',
+    summary: 'A pizza menu you turn like a wooden wheel: pick a pizza, add sauces and toppings that drop onto a live picture of it, or build your own, then send the order on WhatsApp.',
+    highlights: [
+      'Nine pizzas on a wheel you drag, swipe or step through, each with its real ingredients dropping around it',
+      'Build your own: every topping lands on the pizza as you pick it, with the price and the size updating live',
+      'Orders and table bookings go to WhatsApp, QR codes for the tables, English and Albanian, and it works offline',
+    ],
+    stack: ['Vite', 'GSAP', 'PWA'],
+    url: 'https://giro-tan.vercel.app/',
+    clip: '/sites/giro.mp4',
+    poster: '/sites/giro.webp',
+    alt: 'GIRO pizzeria website: a wooden wheel of pizzas with the name, price and ingredients on the left, then a build-your-own pizza with toppings dropping on',
+  },
+  {
+    title: 'Bini Metal — Steel Construction',
+    tag: 'company website · built with a friend',
+    summary: 'The website of a steel-construction workshop in Kosovo: its finished work in photo sliders, a map of where it has built, and a quote form that takes photos and sketches.',
+    highlights: [
+      'Work shown as photo sliders you swipe or step through, each with a full-screen viewer',
+      'A map of Kosovo marking where the structures stand, and a project page for each one',
+      'A quote form with the site, the size and photos, plus WhatsApp and Viber, and a CMS the workshop edits',
+    ],
+    stack: ['Next.js', 'Tailwind', 'Neon Postgres', 'Vercel Blob'],
+    url: 'https://www.binimetal.com/',
+    clip: '/sites/bini-metal.mp4',
+    poster: '/sites/bini-metal.webp',
+    alt: 'Bini Metal website: a hero photo of a steel structure on a truck, then project photo sliders, a map of Kosovo and a quote form',
   },
   {
     title: 'Golden Eagle — Energy Drink',

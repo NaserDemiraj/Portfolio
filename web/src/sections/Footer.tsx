@@ -23,6 +23,7 @@ export function Footer() {
       <div className="container footer__inner">
         <span>
           © {new Date().getFullYear()} {profile.name}
+          <span className="footer__privacy">visits are counted anonymously · no cookies</span>
         </span>
         <span className="footer__local">
           <span className="footer__pulse" aria-hidden="true" />
