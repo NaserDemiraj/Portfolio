@@ -264,6 +264,21 @@ export const websites: Website[] = [
     alt: 'Bini Metal website: a hero photo of a steel structure on a truck, then project photo sliders, a map of Kosovo and a quote form',
   },
   {
+    title: 'Prizma — Admin Dashboard',
+    tag: 'dashboard concept · glass UI',
+    summary: 'An admin panel where the same glass panes slide into a new layout on every page, and the pages actually work: ship and refund orders, answer customers, solve tickets, run campaigns.',
+    highlights: [
+      'Eleven pages share nine glass panes: switching pages moves them into place while numbers count up and charts draw in',
+      'Hand-made charts: revenue with sale peaks, profit against loss, a dotted world map of users, retention by month',
+      'Orders, chats, support tickets, campaigns, reports with CSV and integrations that work, five themes and a light mode for slow devices',
+    ],
+    stack: ['React', 'Vite', 'GSAP', 'SVG'],
+    url: 'https://prizma-psi.vercel.app/',
+    clip: '/sites/prizma.mp4',
+    poster: '/sites/prizma.webp',
+    alt: 'Prizma admin dashboard: dark glass panels with revenue, users, orders and profit cards, a revenue chart with Black Friday peaks, then the panels sliding into the Users, Finance and Products pages',
+  },
+  {
     title: 'Golden Eagle — Energy Drink',
     tag: 'brand website · 3D',
     summary: 'A 3D website for Golden Eagle, the energy drink made by Frutex in Suharekë: every can is a real 3D object you turn, open and compare.',
